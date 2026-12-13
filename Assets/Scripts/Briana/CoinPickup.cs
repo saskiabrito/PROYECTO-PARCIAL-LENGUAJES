@@ -1,7 +1,8 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
-public class CoinPickup : MonoBehaviour
+// Aplica una moneda al puntaje y reproduce su sonido. Responsable: Briana Chang.
+public class CoinPickup : MonoBehaviour, IRecolectable
 {
     [SerializeField] private AudioClip collectSound;
 
@@ -9,11 +10,17 @@ public class CoinPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collected || !other.TryGetComponent(out PlayerVitals player))
+        if (other.TryGetComponent(out PlayerVitals player) && player.Health > 0)
+            Collect(GameManager.Instance);
+    }
+
+    public void Collect(GameManager manager)
+    {
+        if (collected)
             return;
 
         collected = true;
-        player.CollectCoin();
+        manager.AddScore(1);
         if (collectSound)
         {
             Vector3 position = transform.position;

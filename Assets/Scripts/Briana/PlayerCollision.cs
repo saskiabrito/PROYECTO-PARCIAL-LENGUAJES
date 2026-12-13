@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerVitals))]
+// Detecta caídas, peligros y contacto con enemigos. Responsable: Briana Chang.
 public class PlayerCollision : MonoBehaviour
 {
     [SerializeField] private float fallLimitY = -5.6f;
