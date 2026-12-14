@@ -5,14 +5,16 @@ using UnityEngine.SceneManagement;
 // Abre la salida con las monedas del nivel y carga la siguiente escena. Responsable: Briana Chang.
 public sealed class LevelExit : MonoBehaviour
 {
-    [SerializeField] private int requiredCoins = 12;
+    [SerializeField] private int requiredCoins = 20;
     [SerializeField] private LevelGameOver level;
     [SerializeField] private SpriteRenderer door;
+    [SerializeField] private Collider2D closedDoorCollider;
     [SerializeField] private TMP_Text objective;
     [SerializeField] private string nextScene;
     [SerializeField] private GameObject victoryPanel;
 
     private bool completed;
+    private GameManager manager;
     private int Coins => GameManager.Instance.Score - level.InitialScore;
 
     public int RequiredCoins
@@ -24,22 +26,26 @@ public sealed class LevelExit : MonoBehaviour
     private void Start()
     {
         RequiredCoins = requiredCoins;
-        GameManager.Instance.ScoreChanged += Refresh;
-        Refresh(GameManager.Instance.Score);
+        manager = GameManager.Instance;
+        manager.ScoreChanged += Refresh;
+        Refresh(manager.Score);
     }
 
     private void OnDestroy()
     {
-        if (GameManager.Instance)
-            GameManager.Instance.ScoreChanged -= Refresh;
+        if (manager)
+            manager.ScoreChanged -= Refresh;
     }
 
     private void Refresh(int score)
     {
-        bool open = Coins >= RequiredCoins;
+        int coins = score - level.InitialScore;
+        bool open = coins >= RequiredCoins;
+        if (closedDoorCollider)
+            closedDoorCollider.enabled = !open;
         door.color = open ? new Color(0.4f, 1f, 0.5f) : new Color(1f, 0.55f, 0.35f);
-        objective.text = open ? "Salida abierta. Sigue a la derecha."
-            : $"Recoge monedas para abrir la salida ({Coins}/{RequiredCoins})";
+        objective.text = open ? "Salida abierta. Cruza la puerta al final."
+            : $"Recoge monedas para abrir la salida ({coins}/{RequiredCoins})";
     }
 
     private void OnTriggerStay2D(Collider2D other)
