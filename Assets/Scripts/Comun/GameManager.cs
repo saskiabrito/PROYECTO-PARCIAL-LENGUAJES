@@ -5,22 +5,28 @@ using UnityEngine;
 public sealed class GameManager : MonoBehaviour
 {
     public const int MaxHealth = 3;
-    public static GameManager Instance { get; private set; }
+    private static GameManager instance;
+
+    public static GameManager Instance
+    {
+        get
+        {
+            if (!instance && Application.isPlaying)
+            {
+                instance = new GameObject(nameof(GameManager)).AddComponent<GameManager>();
+                DontDestroyOnLoad(instance.gameObject);
+            }
+            return instance;
+        }
+    }
     public int Health { get; private set; } = MaxHealth;
     public int Score { get; private set; }
 
     public event Action<int> HealthChanged;
     public event Action<int> ScoreChanged;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Create()
-    {
-        if (Instance)
-            return;
-
-        Instance = new GameObject(nameof(GameManager)).AddComponent<GameManager>();
-        DontDestroyOnLoad(Instance.gameObject);
-    }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetInstance() => instance = null;
 
     public void AddScore(int points)
     {
@@ -32,6 +38,12 @@ public sealed class GameManager : MonoBehaviour
     {
         if (amount > 0)
             SetProgress(Health - amount, Score);
+    }
+
+    private void OnDestroy()
+    {
+        if (ReferenceEquals(instance, this))
+            instance = null;
     }
 
     public void StartNewGame() => SetProgress(MaxHealth, 0);
