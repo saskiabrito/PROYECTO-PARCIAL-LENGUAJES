@@ -60,6 +60,12 @@ public class LevelGameOver : MonoBehaviour
         SceneManager.LoadScene(gameObject.scene.buildIndex);
     }
 
+    public void ReturnToMainMenu()
+    {
+        if (gameOver && Application.CanStreamedLevelBeLoaded("MenuPrincipal"))
+            SceneManager.LoadScene("MenuPrincipal");
+    }
+
     private void OnDestroy()
     {
         if (gameOver)
