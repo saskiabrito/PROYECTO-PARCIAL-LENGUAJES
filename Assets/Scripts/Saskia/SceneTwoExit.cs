@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Propósito: Valida el objetivo de la Escena 2 con LINQ, guarda el progreso en JSON y carga EscenaFinal. | Autor: Saskia
+// Propósito: Valida el objetivo de la Escena 2 con LINQ, guarda el progreso en JSON y carga el tramo final. | Autor: Saskia
 [RequireComponent(typeof(Collider2D))]
 public sealed class SceneTwoExit : MonoBehaviour
 {
@@ -18,6 +18,7 @@ public sealed class SceneTwoExit : MonoBehaviour
     [SerializeField] private GameObject fallbackVictoryPanel;
 
     private bool completed;
+    private PlayerVitals nearbyPlayer;
 
     public string RequiredCategory
     {
@@ -87,17 +88,32 @@ public sealed class SceneTwoExit : MonoBehaviour
         if (objectiveText)
         {
             objectiveText.text = unlocked
-                ? "Portal abierto. Cruza hacia la salida final."
+                ? "Tubo abierto. Baja para volver al castillo."
                 : $"Reliquias: {collectedRelics}/{RequiredRelics} | Palancas: {activeMechanisms}/{totalMechanisms}";
         }
     }
 
-    private void OnTriggerStay2D(Collider2D other)
+    private void Update()
     {
-        if (completed)
-            return;
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+            TryEnter(nearbyPlayer);
+    }
 
-        if (!other.TryGetComponent(out PlayerVitals player) || player.Health <= 0)
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.TryGetComponent(out PlayerVitals player))
+            nearbyPlayer = player;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (nearbyPlayer && other.gameObject == nearbyPlayer.gameObject)
+            nearbyPlayer = null;
+    }
+
+    private void TryEnter(PlayerVitals player)
+    {
+        if (completed || Time.timeScale <= 0f || !player || player.Health <= 0)
             return;
 
         int collectedRelics = GameManager.Instance.Inventory.GetItemCountByCategory(RequiredCategory);
