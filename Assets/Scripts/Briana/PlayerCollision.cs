@@ -7,10 +7,14 @@ public class PlayerCollision : MonoBehaviour
     [SerializeField] private float fallLimitY = -5.6f;
 
     private PlayerVitals vitals;
+    private Rigidbody2D body;
+    private Collider2D playerCollider;
 
     private void Awake()
     {
         vitals = GetComponent<PlayerVitals>();
+        body = GetComponent<Rigidbody2D>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
     private void FixedUpdate()
@@ -29,7 +33,19 @@ public class PlayerCollision : MonoBehaviour
     {
         if (other.CompareTag("Obstacle"))
             vitals.LoseAllHealth();
-        else if (other.TryGetComponent(out EnemyDamage _))
-            vitals.TakeDamage();
+        else if (vitals.Health > 0 && other.TryGetComponent(out EnemyDamage enemy))
+        {
+            if (body.linearVelocity.y < 0f &&
+                playerCollider.bounds.center.y > other.bounds.max.y &&
+                playerCollider.bounds.min.y >= other.bounds.max.y - 0.2f)
+            {
+                enemy.Defeat();
+                body.linearVelocity = new Vector2(body.linearVelocity.x, 5f);
+            }
+            else
+            {
+                vitals.TakeDamage();
+            }
+        }
     }
 }

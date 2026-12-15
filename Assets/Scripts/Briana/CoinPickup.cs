@@ -20,7 +20,7 @@ public class CoinPickup : MonoBehaviour, IRecolectable
             return;
 
         collected = true;
-        manager.AddScore(1);
+        manager.CollectCoin();
         if (collectSound)
         {
             Vector3 position = transform.position;
