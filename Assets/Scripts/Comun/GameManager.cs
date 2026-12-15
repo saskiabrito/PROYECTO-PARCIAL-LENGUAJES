@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // Mantiene las vidas, el puntaje, el inventario y la persistencia entre escenas. Responsable: Briana Chang | Extensión: Saskia.
-public sealed class GameManager : MonoBehaviour
+public sealed class GameManager : MonoBehaviour, IPartidaGuardada
 {
     public const int MaxHealth = 3;
     private static GameManager instance;
@@ -112,6 +112,22 @@ public sealed class GameManager : MonoBehaviour
     }
 
     public bool HasSavedProgress() => SaveSystem.HasSaveFile();
+
+    bool IPartidaGuardada.TryGetScene(out string sceneName)
+    {
+        bool found = SaveSystem.TryLoadGame(out SaveGameData data);
+        sceneName = found ? data.CurrentScene : string.Empty;
+        return found;
+    }
+
+    bool IPartidaGuardada.TryRestore(out string sceneName) => LoadProgress(out sceneName);
+
+    void IPartidaGuardada.PrepareNewGame(string firstLevel)
+    {
+        SaveSystem.DeleteSaveFile();
+        SetCurrentScene(firstLevel);
+    }
+
 
     public void SetProgress(int health, int score)
     {
