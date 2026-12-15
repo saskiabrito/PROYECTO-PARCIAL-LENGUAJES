@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public sealed class MainMenu : MonoBehaviour
 {
     [SerializeField] private string firstLevel = "SampleScene";
-    [SerializeField] private MonoBehaviour saveReader;
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private GameObject creditsPanel;
     [SerializeField] private Button playButton;
@@ -18,9 +17,11 @@ public sealed class MainMenu : MonoBehaviour
 
     private bool loading;
 
+    private IPartidaGuardada SaveReader => GameManager.Instance.GetComponent<IPartidaGuardada>();
+
     private void Start()
     {
-        continueButton.interactable = TryGetSave(out _, out _, out _);
+        continueButton.interactable = HasLoadableSave();
         status.text = continueButton.interactable ? string.Empty : "Sin partida guardada.";
         EventSystem.current?.SetSelectedGameObject(playButton.gameObject);
     }
@@ -31,6 +32,7 @@ public sealed class MainMenu : MonoBehaviour
             return;
 
         GameManager.Instance.StartNewGame();
+        SaveReader?.PrepareNewGame(firstLevel);
         OpenScene(firstLevel);
     }
 
@@ -39,14 +41,15 @@ public sealed class MainMenu : MonoBehaviour
         if (loading)
             return;
 
-        if (!TryGetSave(out string sceneName, out int health, out int score))
+        var reader = SaveReader;
+        if (reader == null || !HasLoadableSave() ||
+            !reader.TryRestore(out string sceneName) || !IsPlayableScene(sceneName))
         {
             continueButton.interactable = false;
             status.text = "No hay una partida guardada.";
             return;
         }
 
-        GameManager.Instance.SetProgress(health, score);
         OpenScene(sceneName);
     }
 
@@ -66,13 +69,15 @@ public sealed class MainMenu : MonoBehaviour
 
     public void Quit() => Application.Quit();
 
-    private bool TryGetSave(out string sceneName, out int health, out int score)
+    private bool HasLoadableSave()
     {
-        sceneName = string.Empty;
-        health = score = 0;
-        return saveReader is IPartidaGuardada reader &&
-            reader.TryRead(out sceneName, out health, out score) &&
-            health > 0 && !string.IsNullOrWhiteSpace(sceneName) &&
+        var reader = SaveReader;
+        return reader != null && reader.TryGetScene(out string sceneName) && IsPlayableScene(sceneName);
+    }
+
+    private static bool IsPlayableScene(string sceneName)
+    {
+        return !string.IsNullOrWhiteSpace(sceneName) &&
             SceneManager.GetActiveScene().name != sceneName &&
             Application.CanStreamedLevelBeLoaded(sceneName);
     }
