@@ -26,14 +26,18 @@ public class PlayerCollision : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
-            vitals.LoseAllHealth();
+            vitals.TakeDamage();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Obstacle"))
+            vitals.TakeDamage();
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.CompareTag("Obstacle"))
-            vitals.LoseAllHealth();
-        else if (vitals.Health > 0 && other.TryGetComponent(out EnemyDamage enemy))
+        if (vitals.Health > 0 && other.TryGetComponent(out EnemyDamage enemy))
         {
             if (body.linearVelocity.y < 0f &&
                 playerCollider.bounds.center.y > other.bounds.max.y &&
