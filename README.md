@@ -7,7 +7,7 @@
 ---
 
 ## 🎮 Descripción del Juego
-* **PocketQuest:** *Juego parecido a lo que es en Mario Bros*
+* **Notienenombreaun:** *Juego parecido a lo que es en Mario Bros*
 
 ---
 
@@ -21,7 +21,6 @@
 
 ### 📝 Historial de cambios en la distribución
 * **13/12/2026:** Definición inicial de roles para grupo de 2 integrantes. *(Si realizan algún cambio posterior, anótenlo aquí con fecha).*
-*  **14/12/2026:** Corrección de errores en escenas
 
 ---
 
