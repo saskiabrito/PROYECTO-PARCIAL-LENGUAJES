@@ -8,6 +8,22 @@ public sealed class SaveGameData
 {
     [SerializeField] private int health = GameManager.MaxHealth;
     [SerializeField] private int score;
+    [SerializeField] private int coins;
+    [SerializeField] private int enemiesDefeated;
+    [SerializeField] private int livesLost;
+    [SerializeField] private float playSeconds;
+
+    public RunStats Stats
+    {
+        get => new RunStats(coins, enemiesDefeated, livesLost, playSeconds);
+        set
+        {
+            coins = value.Coins;
+            enemiesDefeated = value.EnemiesDefeated;
+            livesLost = value.LivesLost;
+            playSeconds = value.PlaySeconds;
+        }
+    }
     [SerializeField] private string currentScene = string.Empty;
     [SerializeField] private string savedAtUtc = string.Empty;
     [SerializeField] private List<InventoryItemEntry> inventoryItems = new List<InventoryItemEntry>();

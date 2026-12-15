@@ -20,6 +20,7 @@ public static class SaveSystem
             {
                 Health = manager.Health,
                 Score = manager.Score,
+                Stats = manager.Stats,
                 CurrentScene = string.IsNullOrWhiteSpace(sceneName) ? manager.CurrentSceneName : sceneName,
                 SavedAtUtc = DateTime.UtcNow.ToString("O"),
                 InventoryItems = manager.Inventory.ExportToList()

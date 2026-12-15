@@ -1,10 +1,14 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Mantiene las vidas, el puntaje, el inventario y la persistencia entre escenas. Responsable: Briana Chang | Extensión: Saskia.
 public sealed class GameManager : MonoBehaviour, IPartidaGuardada
 {
     public const int MaxHealth = 3;
+    public const int CoinPoints = 1;
+    public const int EnemyPoints = 5;
+    public const int LostLifePenalty = 3;
     private static GameManager instance;
     private readonly InventoryRegistry inventory = new InventoryRegistry();
 
@@ -23,11 +27,18 @@ public sealed class GameManager : MonoBehaviour, IPartidaGuardada
 
     public int Health { get; private set; } = MaxHealth;
     public int Score { get; private set; }
+    public RunStats Stats => new RunStats(coins, enemiesDefeated, livesLost, playSeconds);
+
+    private int coins;
+    private int enemiesDefeated;
+    private int livesLost;
+    private float playSeconds;
     public string CurrentSceneName { get; private set; } = string.Empty;
     public InventoryRegistry Inventory => inventory;
 
     public event Action<int> HealthChanged;
     public event Action<int> ScoreChanged;
+    public event Action<int> CoinsChanged;
     public event Action InventoryChanged;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -51,10 +62,41 @@ public sealed class GameManager : MonoBehaviour, IPartidaGuardada
             SetProgress(Health, Score + points);
     }
 
+    public void CollectCoin()
+    {
+        coins++;
+        AddScore(CoinPoints);
+        CoinsChanged?.Invoke(coins);
+    }
+
+    public void DefeatEnemy(int points = EnemyPoints)
+    {
+        enemiesDefeated++;
+        AddScore(Mathf.Max(EnemyPoints, points));
+    }
+
+    public void TrackPlayTime(float seconds) => playSeconds += seconds;
+
     public void TakeDamage(int amount)
     {
-        if (amount > 0)
-            SetProgress(Health - amount, Score);
+        int lost = Mathf.Clamp(amount, 0, Health);
+        if (lost == 0)
+            return;
+
+        livesLost += lost;
+        SetProgress(Health - lost, Score - lost * LostLifePenalty);
+    }
+
+    public void RestoreProgress(int health, int score, RunStats stats, List<InventoryItemEntry> items)
+    {
+        coins = Mathf.Max(0, stats.Coins);
+        enemiesDefeated = Mathf.Max(0, stats.EnemiesDefeated);
+        livesLost = Mathf.Max(0, stats.LivesLost);
+        playSeconds = Mathf.Max(0f, stats.PlaySeconds);
+        inventory.LoadFromList(items);
+        SetProgress(health, score);
+        CoinsChanged?.Invoke(coins);
+        InventoryChanged?.Invoke();
     }
 
     public void SetCurrentScene(string sceneName)
@@ -83,10 +125,8 @@ public sealed class GameManager : MonoBehaviour, IPartidaGuardada
 
     public void StartNewGame()
     {
-        inventory.Clear();
         CurrentSceneName = string.Empty;
-        SetProgress(MaxHealth, 0);
-        InventoryChanged?.Invoke();
+        RestoreProgress(MaxHealth, 0, default, null);
     }
 
     public bool SaveProgress(string sceneName = null)
@@ -104,9 +144,7 @@ public sealed class GameManager : MonoBehaviour, IPartidaGuardada
             return false;
 
         CurrentSceneName = data.CurrentScene;
-        inventory.LoadFromList(data.InventoryItems);
-        SetProgress(data.Health, data.Score);
-        InventoryChanged?.Invoke();
+        RestoreProgress(data.Health, data.Score, data.Stats, data.InventoryItems);
         loadedSceneName = data.CurrentScene;
         return true;
     }

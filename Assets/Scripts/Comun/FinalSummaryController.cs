@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -37,30 +38,29 @@ public sealed class FinalSummaryController : MonoBehaviour
         GameManager manager = GameManager.Instance;
         InventoryRegistry registry = manager.Inventory;
 
-        int totalItems = registry.GetTotalItemCount();
-        int inventoryPoints = registry.GetTotalScoreFromItems();
-        int categoryItems = registry.GetItemCountByCategory(highlightedCategory);
+        RunStats stats = manager.Stats;
+        TimeSpan elapsed = TimeSpan.FromSeconds(stats.PlaySeconds);
+        int relics = registry.GetItemCountByCategory(highlightedCategory);
         List<InventoryItemEntry> orderedItems = registry.GetItemsOrderedByValue();
 
         if (summaryText)
         {
             summaryText.text =
-                $"¡Misión Completada!\n" +
-                $"Puntaje total: {manager.Score}\n" +
-                $"Vidas restantes: {manager.Health}/{GameManager.MaxHealth}\n" +
-                $"Objetos especiales ({highlightedCategory}): {categoryItems}\n" +
-                $"Total en inventario: {totalItems} ({inventoryPoints} pts extra)";
+                $"<size=34>Puntaje: <color=#FFE89D>{manager.Score}</color></size>\n" +
+                $"Monedas: {stats.Coins}     Enemigos eliminados: {stats.EnemiesDefeated}\n" +
+                $"Vidas restantes: {manager.Health}/{GameManager.MaxHealth}     Vidas perdidas: {stats.LivesLost}\n" +
+                $"Tiempo: {(int)elapsed.TotalMinutes}:{elapsed.Seconds:00}     Reliquias: {relics}";
         }
 
         if (inventoryBreakdownText)
         {
             if (orderedItems.Count == 0)
             {
-                inventoryBreakdownText.text = "No se registraron objetos especiales en el inventario.";
+                inventoryBreakdownText.text = string.Empty;
                 return;
             }
 
-            StringBuilder builder = new StringBuilder();
+            StringBuilder builder = new StringBuilder("Inventario\n");
             foreach (string line in orderedItems.Select(item =>
                 $"- {item.DisplayName} [{item.Category}] x{item.Quantity} = {item.Quantity * item.UnitValue} pts"))
             {
@@ -82,6 +82,7 @@ public sealed class FinalSummaryController : MonoBehaviour
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
+        SaveSystem.DeleteSaveFile();
         SceneManager.LoadScene(MainMenuScene);
     }
 }
