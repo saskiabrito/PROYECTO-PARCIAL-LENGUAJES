@@ -10,7 +10,23 @@ public sealed class Hud : MonoBehaviour
     [SerializeField] private Image[] hearts;
     [SerializeField] private TMP_Text scoreText;
 
+    [SerializeField] private PauseMenu pauseMenuPrefab;
+
     private GameManager manager;
+    private PauseMenu pauseMenu;
+
+    private void Start()
+    {
+        var canvas = GetComponentInParent<Canvas>();
+        if (pauseMenuPrefab && canvas)
+            pauseMenu = Instantiate(pauseMenuPrefab, canvas.rootCanvas.transform);
+    }
+
+    private void OnDestroy()
+    {
+        if (pauseMenu)
+            Destroy(pauseMenu.gameObject);
+    }
 
     private void OnEnable()
     {
