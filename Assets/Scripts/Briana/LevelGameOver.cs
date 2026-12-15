@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,12 +10,18 @@ public class LevelGameOver : MonoBehaviour
     [SerializeField] private AudioSource backgroundMusic;
 
     private int initialHealth;
-    public int InitialScore { get; private set; }
+    private int initialScore;
+    private RunStats initialStats;
+    private List<InventoryItemEntry> initialInventory;
+    public int InitialCoins => initialStats.Coins;
 
     private void Awake()
     {
-        initialHealth = GameManager.Instance.Health;
-        InitialScore = GameManager.Instance.Score;
+        GameManager manager = GameManager.Instance;
+        initialHealth = manager.Health;
+        initialScore = manager.Score;
+        initialStats = manager.Stats;
+        initialInventory = manager.Inventory.ExportToList();
     }
 
     private bool gameOver;
@@ -37,13 +44,16 @@ public class LevelGameOver : MonoBehaviour
 
     private void Update()
     {
+        if (!gameOver)
+            GameManager.Instance.TrackPlayTime(Time.deltaTime);
+
         if (gameOver && Input.GetKeyDown(KeyCode.R))
             RestartGame();
     }
 
     public void RestartGame()
     {
-        GameManager.Instance.SetProgress(initialHealth, InitialScore);
+        GameManager.Instance.RestoreProgress(initialHealth, initialScore, initialStats, initialInventory);
         if (gameOver)
             Time.timeScale = previousTimeScale;
         gameOver = false;

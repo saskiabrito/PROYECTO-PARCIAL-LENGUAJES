@@ -130,8 +130,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
     protected virtual void OnDefeated()
     {
-        if (ScoreOnDefeat > 0)
-            GameManager.Instance.AddScore(ScoreOnDefeat);
+        GameManager.Instance.DefeatEnemy(ScoreOnDefeat);
 
         Destroy(gameObject);
     }

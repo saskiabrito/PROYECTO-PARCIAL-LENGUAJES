@@ -14,7 +14,7 @@ public class PlayerVitals : MonoBehaviour
 
     private float damageAllowedAt;
 
-    public void CollectCoin() => GameManager.Instance.AddScore(1);
+    public void CollectCoin() => GameManager.Instance.CollectCoin();
 
     public void TakeDamage()
     {

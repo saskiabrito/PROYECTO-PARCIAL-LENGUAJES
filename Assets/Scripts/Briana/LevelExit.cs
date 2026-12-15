@@ -13,7 +13,7 @@ public sealed class LevelExit : MonoBehaviour
 
     private bool completed;
     private GameManager manager;
-    private int Coins => GameManager.Instance.Score - level.InitialScore;
+    private int Coins => GameManager.Instance.Stats.Coins - level.InitialCoins;
 
     public int RequiredCoins
     {
@@ -25,19 +25,19 @@ public sealed class LevelExit : MonoBehaviour
     {
         RequiredCoins = requiredCoins;
         manager = GameManager.Instance;
-        manager.ScoreChanged += Refresh;
-        Refresh(manager.Score);
+        manager.CoinsChanged += Refresh;
+        Refresh(manager.Stats.Coins);
     }
 
     private void OnDestroy()
     {
         if (manager)
-            manager.ScoreChanged -= Refresh;
+            manager.CoinsChanged -= Refresh;
     }
 
-    private void Refresh(int score)
+    private void Refresh(int totalCoins)
     {
-        int coins = score - level.InitialScore;
+        int coins = totalCoins - level.InitialCoins;
         bool open = coins >= RequiredCoins;
         objective.text = open ? "Salida abierta. Entra por la puerta del castillo."
             : $"Recoge monedas para abrir la salida ({coins}/{RequiredCoins})";
