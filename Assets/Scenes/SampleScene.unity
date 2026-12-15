@@ -9947,7 +9947,7 @@ MonoBehaviour:
   requiredCoins: 20
   level: {fileID: 907526330}
   objective: {fileID: 2083307761}
-  nextScene: Nivel2
+  nextScene: Escena2
   victoryPanel: {fileID: 150472261}
 --- !u!61 &1275401012
 BoxCollider2D:
@@ -9986,8 +9986,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 1.05}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.1111112, y: 1.0555556}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 0.95, y: 2.2}
     newSize: {x: 1.1111112, y: 1.0555556}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
