@@ -13,6 +13,12 @@ public class PlayerVitals : MonoBehaviour
     public int Health => GameManager.Instance.Health;
 
     private float damageAllowedAt;
+    private Collider2D hitbox;
+
+    private void Awake() => hitbox = GetComponent<Collider2D>();
+
+    public bool IsStandingOn(Collider2D platform) =>
+        hitbox.IsTouching(platform) && hitbox.bounds.min.y >= platform.bounds.max.y - 0.05f;
 
     public void CollectCoin() => GameManager.Instance.CollectCoin();
 

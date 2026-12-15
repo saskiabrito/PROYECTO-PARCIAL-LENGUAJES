@@ -17,6 +17,8 @@ public sealed class SceneTwoExit : MonoBehaviour
     [SerializeField] private LevelGameOver levelManager;
     [SerializeField] private GameObject fallbackVictoryPanel;
 
+    [SerializeField] private Collider2D tubePlatform;
+
     private bool completed;
     private PlayerVitals nearbyPlayer;
 
@@ -114,6 +116,9 @@ public sealed class SceneTwoExit : MonoBehaviour
     private void TryEnter(PlayerVitals player)
     {
         if (completed || Time.timeScale <= 0f || !player || player.Health <= 0)
+            return;
+
+        if (tubePlatform && !player.IsStandingOn(tubePlatform))
             return;
 
         int collectedRelics = GameManager.Instance.Inventory.GetItemCountByCategory(RequiredCategory);

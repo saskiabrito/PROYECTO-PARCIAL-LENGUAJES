@@ -12,6 +12,8 @@ public sealed class LevelExit : MonoBehaviour
     [SerializeField] private string nextScene;
     [SerializeField] private GameObject victoryPanel;
 
+    [SerializeField] private Collider2D tubePlatform;
+
     private bool completed;
     private GameManager manager;
     private PlayerVitals nearbyPlayer;
@@ -74,6 +76,9 @@ public sealed class LevelExit : MonoBehaviour
     private void TryEnter(PlayerVitals player)
     {
         if (completed || Time.timeScale <= 0f || Coins < RequiredCoins || !player || player.Health <= 0)
+            return;
+
+        if (tubePlatform && !player.IsStandingOn(tubePlatform))
             return;
 
         completed = true;

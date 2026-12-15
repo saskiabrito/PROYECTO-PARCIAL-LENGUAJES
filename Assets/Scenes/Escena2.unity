@@ -22570,6 +22570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35f587f119bd5c14db8f44a8312cebb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTwoExit
+  tubePlatform: {fileID: 1539426615}
   requiredCategory: Reliquia
   requiredRelics: 3
   requiredMechanisms:
@@ -22614,7 +22615,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.65}
+  m_Offset: {x: 0, y: 1.46}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -22624,7 +22625,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.15, y: 1.35}
+  m_Size: {x: 0.72, y: 0.42}
   m_EdgeRadius: 0
 --- !u!212 &948550138
 SpriteRenderer:
@@ -24794,7 +24795,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1539426613}
   - component: {fileID: 1539426614}
-  m_Layer: 0
+  - component: {fileID: 1539426615}
+  m_Layer: 6
   m_Name: Boca del tubo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34764,3 +34766,49 @@ SceneRoots:
   - {fileID: 520616547}
   - {fileID: 1633674905}
   - {fileID: 124964549}
+--- !u!61 &1539426615
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539426612}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.125}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.1111112, y: 1.1111112}
+    newSize: {x: 0.95, y: 2.2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1.25}
+  m_EdgeRadius: 0
