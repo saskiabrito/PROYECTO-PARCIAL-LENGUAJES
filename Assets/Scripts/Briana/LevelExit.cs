@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public sealed class LevelExit : MonoBehaviour
 {
     [SerializeField] private int requiredCoins = 20;
+    [SerializeField] private bool enterWithDown;
     [SerializeField] private LevelGameOver level;
     [SerializeField] private TMP_Text objective;
     [SerializeField] private string nextScene;
@@ -13,12 +14,13 @@ public sealed class LevelExit : MonoBehaviour
 
     private bool completed;
     private GameManager manager;
+    private PlayerVitals nearbyPlayer;
     private int Coins => GameManager.Instance.Score - level.InitialScore;
 
     public int RequiredCoins
     {
         get => requiredCoins;
-        set => requiredCoins = Mathf.Max(1, value);
+        set => requiredCoins = Mathf.Max(0, value);
     }
 
     private void Start()
@@ -38,15 +40,40 @@ public sealed class LevelExit : MonoBehaviour
     private void Refresh(int score)
     {
         int coins = score - level.InitialScore;
-        bool open = coins >= RequiredCoins;
-        objective.text = open ? "Salida abierta. Entra por la puerta del castillo."
-            : $"Recoge monedas para abrir la salida ({coins}/{RequiredCoins})";
+        if (!enterWithDown)
+        {
+            objective.text = "Entra por la puerta del castillo.";
+            return;
+        }
+
+        objective.text = coins >= RequiredCoins ? "Tubo abierto. Baja por el tubo al final."
+            : $"Recoge monedas para abrir el tubo ({coins}/{RequiredCoins})";
+    }
+
+    private void Update()
+    {
+        if (enterWithDown && Input.GetKeyDown(KeyCode.DownArrow))
+            TryEnter(nearbyPlayer);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (completed || Coins < RequiredCoins ||
-            !other.TryGetComponent(out PlayerVitals player) || player.Health == 0)
+        if (!other.TryGetComponent(out PlayerVitals player))
+            return;
+        nearbyPlayer = player;
+        if (!enterWithDown)
+            TryEnter(player);
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (nearbyPlayer && other.gameObject == nearbyPlayer.gameObject)
+            nearbyPlayer = null;
+    }
+
+    private void TryEnter(PlayerVitals player)
+    {
+        if (completed || Time.timeScale <= 0f || Coins < RequiredCoins || !player || player.Health <= 0)
             return;
 
         completed = true;
