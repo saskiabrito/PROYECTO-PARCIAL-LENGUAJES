@@ -135,6 +135,7 @@ MonoBehaviour:
   - {fileID: 8761357954059472891}
   - {fileID: 8093027065293248308}
   scoreText: {fileID: 2891397824335793768}
+  pauseMenuPrefab: {fileID: 5335685675491280103, guid: ccc31d9b5aa394b019ec4df861f76267, type: 3}
 --- !u!1 &4066960333011836376
 GameObject:
   m_ObjectHideFlags: 0
