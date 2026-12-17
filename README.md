@@ -35,12 +35,12 @@ Abre la carpeta clonada en Unity Hub con Unity 6000.6.9f1. Espera a que termine 
 
 | Indicador | Valor |
 |---|---:|
-| [Commits totales](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commits/main/) | 44 |
-| [Issues](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/issues?q=is%3Aissue) / [PRs fusionados](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/pulls?q=is%3Apr+is%3Amerged) | 0 / 1 |
+| [Commits totales](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commits/main/) | 45 |
+| [Issues](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/issues?q=is%3Aissue) / [PRs fusionados](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/pulls?q=is%3Apr+is%3Amerged) | 0 / 2 |
 | Cobertura de pruebas | Sin medir |
 | Última actualización | 2026-12-17 |
 
-Rama `main`. Corte previo a la propuesta de documentación.
+Rama `main`. Incluye la integración de esta documentación.
 
 ## Reflexión y Aprendizajes
 
