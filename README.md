@@ -1,5 +1,59 @@
 # Pocket Quest
 
+Materia: Lenguajes de Programación | Periodo: 2026-2 | Estado: Completado
+
+## Equipo de trabajo
+
+[Briana Chang](https://github.com/brichang625) · [Saskia Brito](https://github.com/saskiabrito). [Distribución de tareas](#integrantes-y-roles).
+
+## Capturas / Demo
+
+![Primer nivel durante el desarrollo](docs/screenshots/main.png)
+
+Recoge 20 monedas en el primer nivel, supera las ruinas y vuelve al castillo. [Controles y recorrido](#cómo-jugar).
+
+## Funcionalidad
+
+- [x] Controlar el movimiento del primer nivel. [Commit](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commit/b4c82be20e2d58e741e92556b9f7feaac3cb6f33)
+- [x] Gestionar el contacto con las púas. [Commit](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commit/76a3937a15d09613bb2d33eb84ac45d5e32e37de)
+- [x] Mantener el estado del juego hasta la escena final. [Commit](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commit/0444eb067df8bc8bfa22a926b1cbcc975b1c62a5)
+
+## Tecnologías
+
+`C#` | `Unity 6000.6.9f1` | `JSON`
+
+## Ejecución
+
+```bash
+git clone https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES.git
+cd PROYECTO-PARCIAL-LENGUAJES
+```
+
+Abre la carpeta clonada en Unity Hub con Unity 6000.6.9f1. Espera a que termine la importación, abre `Assets/Scenes/MenuPrincipal.unity`, pulsa Play y selecciona **Jugar**.
+
+## Métricas de Progreso
+
+| Indicador | Valor |
+|---|---:|
+| [Commits totales](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/commits/main/) | 44 |
+| [Issues](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/issues?q=is%3Aissue) / [PRs fusionados](https://github.com/saskiabrito/PROYECTO-PARCIAL-LENGUAJES/pulls?q=is%3Apr+is%3Amerged) | 0 / 1 |
+| Cobertura de pruebas | Sin medir |
+| Última actualización | 2026-12-17 |
+
+Rama `main`. Corte previo a la propuesta de documentación.
+
+## Reflexión y Aprendizajes
+
+- **Habilidades desarrolladas.** Aprendí a conectar la lógica del primer nivel con una interfaz compartida mediante eventos y delegados.
+
+- **Qué funcionó bien.** Centralizar el progreso en GameManager permite que la interfaz muestre los cambios en las monedas al pasar de una escena a otra.
+
+- **Qué se podría mejorar.** Probaría muertes consecutivas cerca de las púas y la recarga de una partida para detectar eventos duplicados o monedas contadas dos veces.
+
+- **Conceptos clave aplicados.** Programación orientada a objetos, encapsulamiento, eventos, delegados y persistencia entre escenas.
+
+---
+
 Juego de plataformas 2D para la asignatura **Lenguajes de Programación**. El aventurero recoge monedas, cruza las ruinas en busca de reliquias y vuelve al castillo para terminar la partida. El proyecto aplica programación orientada a objetos y dirigida por eventos con C# y Unity.
 
 **Entrega** · 15 de diciembre de 2026 en Blackboard
